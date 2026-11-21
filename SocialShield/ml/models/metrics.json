@@ -1,0 +1,143 @@
+{
+  "model_version": "1.2.0-mmfa-integrated",
+  "model_type": "OneVsRestClassifier(LogisticRegression)",
+  "vectorizer_type": "TfidfVectorizer(ngram_range=(1,2))",
+  "dataset_source": "MMFA-2025 (Taipei Medical University) + Multi-Label Ad Transparency Dataset",
+  "dataset_citation": "Shao, H.-L. (2025). Misleading Medical and Food Advertisements Dataset (MMFA-2025). Taipei Medical University.",
+  "vocabulary_size": 5000,
+  "num_samples_total": 1787,
+  "num_samples_train": 1250,
+  "num_samples_val": 268,
+  "num_samples_test": 269,
+  "macro_precision": 0.5468,
+  "macro_recall": 0.6768,
+  "macro_f1": 0.5848,
+  "micro_f1": 0.8346,
+  "hamming_loss": 0.0589,
+  "per_class_metrics": {
+    "urgency": {
+      "precision": 0.3529,
+      "recall": 0.4615,
+      "f1_score": 0.4,
+      "support": 13
+    },
+    "fomo": {
+      "precision": 0.2,
+      "recall": 0.4,
+      "f1_score": 0.2667,
+      "support": 5
+    },
+    "social_pressure": {
+      "precision": 0.0909,
+      "recall": 0.5,
+      "f1_score": 0.1538,
+      "support": 2
+    },
+    "fear": {
+      "precision": 0.6452,
+      "recall": 0.7143,
+      "f1_score": 0.678,
+      "support": 28
+    },
+    "sensationalism": {
+      "precision": 0.8906,
+      "recall": 0.9344,
+      "f1_score": 0.912,
+      "support": 122
+    },
+    "clickbait": {
+      "precision": 0.7143,
+      "recall": 0.8333,
+      "f1_score": 0.7692,
+      "support": 12
+    },
+    "neutral": {
+      "precision": 0.9338,
+      "recall": 0.8944,
+      "f1_score": 0.9137,
+      "support": 142
+    }
+  },
+  "confusion_matrices": {
+    "urgency": [
+      [
+        245,
+        11
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    "fomo": [
+      [
+        256,
+        8
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "social_pressure": [
+      [
+        257,
+        10
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "fear": [
+      [
+        230,
+        11
+      ],
+      [
+        8,
+        20
+      ]
+    ],
+    "sensationalism": [
+      [
+        133,
+        14
+      ],
+      [
+        8,
+        114
+      ]
+    ],
+    "clickbait": [
+      [
+        253,
+        4
+      ],
+      [
+        2,
+        10
+      ]
+    ],
+    "neutral": [
+      [
+        118,
+        9
+      ],
+      [
+        15,
+        127
+      ]
+    ]
+  },
+  "classes": [
+    "urgency",
+    "fomo",
+    "social_pressure",
+    "fear",
+    "sensationalism",
+    "clickbait",
+    "neutral"
+  ],
+  "trained_at": "2026-10-03T18:15:05.983924Z"
+}

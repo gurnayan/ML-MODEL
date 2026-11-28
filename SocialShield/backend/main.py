@@ -24,11 +24,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="SocialShield AI - Advertisement Transparency Engine",
-    description="AI-powered advertising analysis identifying claims, disclaimers, visual prominence disparity, and persuasive language signals.",
+    description="AI-powered advertising analysis identifying claims, disclaimers, visual prominence disparity, and persuasive techniques.",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json"
 )
-
 # CORS configuration for frontend
 app.add_middleware(
     CORSMiddleware,

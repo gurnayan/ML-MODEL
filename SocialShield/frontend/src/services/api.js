@@ -1,6 +1,6 @@
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 
-  'https://socialshield-backend.vercel.app'
+  import.meta.env.VITE_API_URL ||
+  'https://ml-model-ot38.onrender.com'
 ).replace(/\/$/, '');
 
 

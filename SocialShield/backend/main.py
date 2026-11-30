@@ -25,11 +25,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="SocialShield AI - Advertisement Transparency Engine",
-    description="AI-powered advertising analysis identifying claims, disclaimers, visual prominence disparity, and persuasive language signals.",
+    description="AI-powered advertising analysis identifying claims, disclaimers, visual prominence disparity, and persuasive techniques.",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json"
 )
-
 # CORS configuration for production frontend and local development
 ALLOWED_ORIGINS = [
     "https://socialsheild-frontend.vercel.app",  # Production frontend (actual deployment)
@@ -60,7 +62,6 @@ app.add_middleware(
     expose_headers=["*"],
     max_age=86400,
 )
-
 # Mount static demo samples and uploads directory
 SAMPLES_DIR = os.path.join(PROJECT_ROOT, "demo_samples")
 UPLOADS_DIR = os.path.join(PROJECT_ROOT, "uploads")

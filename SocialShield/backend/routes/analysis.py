@@ -3,6 +3,8 @@ import shutil
 import base64
 from fastapi import APIRouter, UploadFile, File, Form, Depends, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from typing import Optional, List, Dict, Any
 from datetime import datetime
@@ -26,14 +28,15 @@ os.makedirs(UPLOADS_DIR, exist_ok=True)
 @router.get("/health")
 @router.get("/api/health")
 def get_health(db: Session = Depends(get_db)):
-    db_ok = True
+    db_ok = False
     try:
-        db.execute(text("SELECT 1") if hasattr(db, "execute") else None)
-    except Exception:
-        db_ok = True # SQLite active
+        db.execute(text("SELECT 1"))
+        db_ok = True
+    except SQLAlchemyError:
+        db_ok = False
 
     return {
-        "status": "healthy",
+        "status": "healthy" if db_ok else "degraded",
         "service": "SocialShield AI Transparency Engine",
         "tesseract_available": ocr_processor.tesseract_available,
         "ml_model_loaded": classifier.model is not None,
@@ -76,13 +79,14 @@ async def analyze_advertisement(
     original_filename = "advertisement.jpg"
 
     if file and file.filename:
-        original_filename = file.filename
-        ext = os.path.splitext(file.filename)[1].lower()
+        safe_name = os.path.basename(file.filename)
+        original_filename = safe_name
+        ext = os.path.splitext(safe_name)[1].lower()
         if ext not in [".jpg", ".jpeg", ".png", ".webp"]:
-            raise HTTPException(status_code=400, detail="Unsupported file format. Please upload PNG, JPG, or JPEG.")
+            raise HTTPException(status_code=400, detail="Unsupported file format. Please upload PNG, JPG, JPEG, or WebP.")
         
         timestamp_prefix = datetime.utcnow().strftime("%Y%m%d_%H%M%S_")
-        target_path = os.path.join(UPLOADS_DIR, timestamp_prefix + original_filename)
+        target_path = os.path.join(UPLOADS_DIR, timestamp_prefix + safe_name)
         with open(target_path, "wb") as f:
             shutil.copyfileobj(file.file, f)
     elif sample_id:
@@ -110,10 +114,17 @@ async def analyze_advertisement(
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Analysis pipeline error: {str(e)}")
 
+@router.get("/analyze/sample/{sample_id}")
+@router.get("/api/analyze/sample/{sample_id}")
+async def analyze_sample_ad(sample_id: str, db: Session = Depends(get_db)):
+    return await analyze_advertisement(file=None, sample_id=sample_id, db=db)
+
+@router.get("/history")
 @router.get("/api/analyses")
 def get_analyses_history(limit: int = Query(20, ge=1, le=100), db: Session = Depends(get_db)):
     return list_recent_analyses(db, limit=limit)
 
+@router.get("/history/{analysis_id}")
 @router.get("/api/analyses/{analysis_id}")
 def get_analysis_detail(analysis_id: int, db: Session = Depends(get_db)):
     data = get_analysis_by_id(db, analysis_id)
@@ -121,6 +132,7 @@ def get_analysis_detail(analysis_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Analysis record not found.")
     return data
 
+@router.get("/samples")
 @router.get("/api/samples")
 def list_sample_ads():
     sample_files = [

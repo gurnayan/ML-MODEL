@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, History, AlertTriangle, ShieldCheck, ChevronRight, Clock } from 'lucide-react';
-import { getAnalysesHistory, getAnalysisDetail } from '../services/api';
+import { getHistory, getAnalysisDetail } from '../services/api';
+const getAnalysesHistory = getHistory;
 
 export default function HistoryDrawer({ isOpen, onClose, onSelectAnalysis }) {
   const [history, setHistory] = useState([]);

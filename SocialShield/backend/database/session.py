@@ -1,5 +1,5 @@
 import os
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker
 from backend.database.models import Base
 
@@ -29,6 +29,14 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def init_db():
     Base.metadata.create_all(bind=engine)
+    analysis_columns = {
+        column["name"] for column in inspect(engine).get_columns("analyses")
+    }
+    if "user_id" not in analysis_columns:
+        with engine.begin() as connection:
+            connection.execute(
+                text("ALTER TABLE analyses ADD COLUMN user_id INTEGER REFERENCES users(id)")
+            )
     print("[+] Database tables initialized.")
 
 # Auto-initialize tables

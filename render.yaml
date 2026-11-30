@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: socialshield-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./SocialShield/Dockerfile
+    dockerContext: ./SocialShield
+    envVars:
+      - key: PORT
+        value: 8000

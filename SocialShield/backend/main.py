@@ -36,7 +36,6 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "https://socialshield-frontend.vercel.app",
-        "https://socialshield-frontend-p3tvm5k9y-gurnayan.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],

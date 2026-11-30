@@ -41,7 +41,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 # Mount static demo samples and uploads directory
 SAMPLES_DIR = os.path.join(PROJECT_ROOT, "demo_samples")
 UPLOADS_DIR = os.path.join(PROJECT_ROOT, "uploads")
